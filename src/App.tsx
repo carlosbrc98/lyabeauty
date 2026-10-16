@@ -27,6 +27,12 @@ const gallery = [
   { src: '/assets/images/unnamed_(2).webp', alt: 'Entrada de L Y A Beauty', label: 'Bienvenida' },
 ];
 
+const reviews = [
+  'Los precios son muy económicos y el servicio es de muy buena calidad.',
+  'Es donde me hago mi alisado y corte de cabello.',
+  'Muy buena atención, me encantó mi cabello.',
+];
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -82,6 +88,11 @@ function App() {
           <div className="intro-text"><p>En L Y A Beauty creemos que arreglarte no es vanidad. Es una forma de volver a ti, de regalarte tiempo y de recordar lo bien que se siente salir al mundo con confianza.</p><a className="text-link" href="#visitanos">Conoce nuestra historia <ArrowRight size={16} /></a></div>
         </div>
         <div className="intro-quote"><span className="quote-mark">“</span><p>Los precios son muy económicos y el servicio es de muy buena calidad.</p><span className="quote-author">— Una clienta feliz</span></div>
+      </section>
+
+      <section className="reviews-section" id="resenas">
+        <div className="reviews-heading"><div><div className="section-kicker">Opiniones reales</div><h2>Lo dicen ellas.<br /><em>Y ellos también.</em></h2></div><div className="reviews-summary"><div className="stars"><Star size={15} fill="currentColor" /><Star size={15} fill="currentColor" /><Star size={15} fill="currentColor" /><Star size={15} fill="currentColor" /><Star size={15} fill="currentColor" /></div><strong>5.060</strong><span>opiniones en Google</span><a className="text-link" href="https://www.google.com/maps/search/?api=1&query=L%20Y%20A%20Beauty%204800%20W%20Flagler%20St%20Coral%20Gables%20FL%2033134" target="_blank" rel="noreferrer">Ver todas las opiniones <ArrowRight size={16} /></a></div></div>
+        <div className="reviews-grid">{reviews.map((review, index) => <article className="review-card" key={review}><div className="review-top"><span className="review-google">Google</span><span className="review-stars"><Star size={12} fill="currentColor" /><Star size={12} fill="currentColor" /><Star size={12} fill="currentColor" /><Star size={12} fill="currentColor" /><Star size={12} fill="currentColor" /></span></div><p>“{review}”</p><span className="review-label">Cliente verificado · Opinión {index + 1}</span></article>)}</div>
       </section>
 
       <section className="services-section" id="servicios">
