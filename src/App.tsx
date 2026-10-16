@@ -93,6 +93,7 @@ function App() {
       <section className="reviews-section" id="resenas">
         <div className="reviews-heading"><div><div className="section-kicker">Opiniones reales</div><h2>Lo dicen ellas.<br /><em>Y ellos también.</em></h2></div><div className="reviews-summary"><div className="stars"><Star size={15} fill="currentColor" /><Star size={15} fill="currentColor" /><Star size={15} fill="currentColor" /><Star size={15} fill="currentColor" /><Star size={15} fill="currentColor" /></div><strong>5.060</strong><span>opiniones en Google</span><a className="text-link" href="https://www.google.com/maps/search/?api=1&query=L%20Y%20A%20Beauty%204800%20W%20Flagler%20St%20Coral%20Gables%20FL%2033134" target="_blank" rel="noreferrer">Ver todas las opiniones <ArrowRight size={16} /></a></div></div>
         <div className="reviews-grid">{reviews.map((review, index) => <article className="review-card" key={review}><div className="review-top"><span className="review-google">Google</span><span className="review-stars"><Star size={12} fill="currentColor" /><Star size={12} fill="currentColor" /><Star size={12} fill="currentColor" /><Star size={12} fill="currentColor" /><Star size={12} fill="currentColor" /></span></div><p>“{review}”</p><span className="review-label">Cliente verificado · Opinión {index + 1}</span></article>)}</div>
+        <div className="reviews-scroll-note"><span className="scroll-line" /> Desliza para ver más opiniones <ArrowRight size={15} /></div>
       </section>
 
       <section className="services-section" id="servicios">
