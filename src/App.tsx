@@ -27,6 +27,34 @@ const gallery = [
   { src: '/assets/images/unnamed_(2).webp', alt: 'Entrada de L Y A Beauty', label: 'Bienvenida' },
 ];
 
+const googleMapsUrl = 'https://www.google.com/maps/search/?api=1&query=4800+W+Flagler+St+%23108+Coral+Gables+FL+33134';
+
+function Stars({ size = 14 }: { size?: number }) {
+  return (
+    <div className="stars" role="img" aria-label="5 de 5 estrellas">
+      {[0, 1, 2, 3, 4].map((index) => <Star key={index} size={size} fill="currentColor" aria-hidden="true" />)}
+    </div>
+  );
+}
+
+function GoogleGlyph({ size = 19 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <path fill="#ea4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+      <path fill="#4285f4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+      <path fill="#fbbc05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+      <path fill="#34a853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.16 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+    </svg>
+  );
+}
+
+function TikTokGlyph({ size = 17 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M16.6 5.82A5.4 5.4 0 0 1 15.3 2.5h-3.2v12.2a2.7 2.7 0 1 1-2.7-2.7c.24 0 .47.03.69.09V8.8a5.94 5.94 0 0 0-.69-.04 5.9 5.9 0 1 0 5.9 5.9V8.83a8.63 8.63 0 0 0 4.48 1.25V6.9a5.38 5.38 0 0 1-3.18-1.08z" />
+    </svg>
+  );
+}
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -86,9 +114,53 @@ function App() {
       </section>
 
       <section className="reviews-section" id="resenas">
-        <div className="reviews-heading"><div><div className="section-kicker">Opiniones reales</div><h2>Lo dicen ellas.<br /><em>Y ellos también.</em></h2></div><div className="reviews-summary"><div className="stars"><Star size={15} fill="currentColor" /><Star size={15} fill="currentColor" /><Star size={15} fill="currentColor" /><Star size={15} fill="currentColor" /><Star size={15} fill="currentColor" /></div></div></div>
-        <div className="reviews-panel">
-          <div className="elfsight-app-dc2bb9ad-7981-484f-ab0f-d4d784a31339" data-elfsight-app-lazy></div>
+        <div className="reviews-heading">
+          <div>
+            <div className="section-kicker">Opiniones reales</div>
+            <h2>Lo dicen ellas.<br /><em>Y ellos también.</em></h2>
+          </div>
+          <div className="reviews-summary">
+            <Stars size={15} />
+            <strong>5.0</strong>
+            <span>Reseñas de Google de nuestras clientas y clientes de Coral Gables, más los videos que más se ven en TikTok.</span>
+            <a className="text-link" href={googleMapsUrl} target="_blank" rel="noreferrer">Leer todas las reseñas <ArrowRight size={16} /></a>
+          </div>
+        </div>
+
+        <div className="reviews-grid">
+          <article className="reviews-card">
+            <header className="reviews-card-head">
+              <span className="reviews-badge reviews-badge-google"><GoogleGlyph size={20} /></span>
+              <div className="reviews-card-title">
+                <strong>Google Reviews</strong>
+                <div className="reviews-meta"><Stars size={11} /> 5.0 · Coral Gables</div>
+              </div>
+            </header>
+            <div className="reviews-embed">
+              <div className="elfsight-app-dc2bb9ad-7981-484f-ab0f-d4d784a31339" data-elfsight-app-lazy></div>
+            </div>
+            <footer className="reviews-card-foot">
+              <span>Gracias por cada palabra</span>
+              <a href={googleMapsUrl} target="_blank" rel="noreferrer">Ver en Google <ArrowRight size={14} /></a>
+            </footer>
+          </article>
+
+          <article className="reviews-card">
+            <header className="reviews-card-head">
+              <span className="reviews-badge reviews-badge-tiktok"><TikTokGlyph size={18} /></span>
+              <div className="reviews-card-title">
+                <strong>TikTok</strong>
+                <div className="reviews-meta">Nuestro lado más espontáneo</div>
+              </div>
+            </header>
+            <div className="reviews-embed">
+              <div className="elfsight-app-33058824-8a9f-46fa-9b46-9e04eb967241" data-elfsight-app-lazy></div>
+            </div>
+            <footer className="reviews-card-foot">
+              <span>¿Te animas a tu próximo cambio?</span>
+              <a href="https://wa.me/17864144048" target="_blank" rel="noreferrer">Reservar cita <ArrowRight size={14} /></a>
+            </footer>
+          </article>
         </div>
       </section>
 
@@ -105,7 +177,7 @@ function App() {
 
       <section className="booking-section" id="visitanos">
         <div className="booking-panel"><div className="section-kicker light">04 / Tu próxima visita</div><h2>Haz espacio para<br /><em>sentirte increíble.</em></h2><p>Estamos en el corazón de Coral Gables. Escríbenos o llámanos y encontremos el momento perfecto para ti.</p><div className="booking-buttons"><a className="button button-light" href="tel:+17864144048"><Phone size={16} /> +1 786 414 4048</a><a className="button button-outline" href="https://wa.me/17864144048" target="_blank" rel="noreferrer">Escribir por WhatsApp <ArrowRight size={16} /></a></div></div>
-        <div className="visit-details"><div className="detail-item"><MapPin size={20} /><div><strong>Encuéntranos</strong><p>4800 W Flagler St #108<br />Coral Gables, FL 33134</p><a href="https://www.google.com/maps/search/?api=1&query=4800+W+Flagler+St+%23108+Coral+Gables+FL+33134" target="_blank" rel="noreferrer">Cómo llegar <ArrowRight size={14} /></a></div></div><div className="detail-item"><Clock3 size={20} /><div><strong>Horario</strong><p>Lun — Sáb · 9:00 am — 8:00 pm<br />Domingo · Con cita previa</p></div></div><div className="detail-item"><Instagram size={20} /><div><strong>Síguenos</strong><p>@lyabeauty</p><a href="#inicio">Ver Instagram <ArrowRight size={14} /></a></div></div></div>
+        <div className="visit-details"><div className="detail-item"><MapPin size={20} /><div><strong>Encuéntranos</strong><p>4800 W Flagler St #108<br />Coral Gables, FL 33134</p><a href={googleMapsUrl} target="_blank" rel="noreferrer">Cómo llegar <ArrowRight size={14} /></a></div></div><div className="detail-item"><Clock3 size={20} /><div><strong>Horario</strong><p>Lun — Sáb · 9:00 am — 8:00 pm<br />Domingo · Con cita previa</p></div></div><div className="detail-item"><Instagram size={20} /><div><strong>Síguenos</strong><p>@lyabeauty</p><a href="#inicio">Ver Instagram <ArrowRight size={14} /></a></div></div></div>
       </section>
 
       <footer className="site-footer"><div className="footer-brand"><span className="brand-mark">L Y A</span><span>Beauty Studio · Miami</span></div><p>Tu belleza, a tu manera.</p><div className="footer-links"><a href="#inicio">Volver arriba ↑</a><span>© 2026 L Y A Beauty</span></div></footer>
