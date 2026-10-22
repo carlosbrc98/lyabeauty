@@ -14,18 +14,35 @@ import {
   X,
 } from 'lucide-react';
 
+const serviceCategories = [
+  { id: 'todos', label: 'Todo' },
+  { id: 'cabello', label: 'Cabello' },
+  { id: 'color', label: 'Color' },
+  { id: 'rituales', label: 'Rituales' },
+];
+
 const services = [
-  { number: '01', name: 'Corte & styling', description: 'Cortes que caen perfecto, brushing y styling para salir sintiéndote increíble.', price: 'Desde $35' },
-  { number: '02', name: 'Color & balayage', description: 'Color personalizado que ilumina tu rostro y se adapta a tu estilo.', price: 'Desde $95' },
-  { number: '03', name: 'Alisado', description: 'Tratamientos de alisado y cuidado para un cabello suave, brillante y manejable.', price: 'Desde $120' },
-  { number: '04', name: 'Beauty rituals', description: 'Manicure, pedicure y detalles de belleza para completar tu momento.', price: 'Desde $25' },
+  { name: 'Corte & styling', category: 'cabello', description: 'Cortes que caen perfecto, brushing y styling para salir sintiéndote increíble.', price: 'Desde $35' },
+  { name: 'Color & balayage', category: 'color', description: 'Color personalizado que ilumina tu rostro y se adapta a tu estilo.', price: 'Desde $95' },
+  { name: 'Alisado', category: 'cabello', description: 'Tratamientos de alisado y cuidado para un cabello suave, brillante y manejable.', price: 'Desde $120' },
+  { name: 'Beauty rituals', category: 'rituales', description: 'Manicure, pedicure y detalles de belleza para completar tu momento.', price: 'Desde $25' },
+];
+
+const galleryCategories = [
+  { id: 'todos', label: 'Todo' },
+  { id: 'salon', label: 'El salón' },
+  { id: 'entrada', label: 'La entrada' },
 ];
 
 const gallery = [
-  { src: '/assets/images/unnamed.webp', alt: 'Estación de belleza con espejos iluminados', label: 'El espacio' },
-  { src: '/assets/images/unnamed_(1).webp', alt: 'Espejo iluminado del salón', label: 'Los detalles' },
-  { src: '/assets/images/unnamed_(2).webp', alt: 'Entrada de L Y A Beauty', label: 'Bienvenida' },
+  { src: '/assets/images/unnamed.webp', alt: 'Estación de belleza con espejos iluminados', label: 'El espacio', category: 'salon' },
+  { src: '/assets/images/unnamed_(1).webp', alt: 'Espejo iluminado del salón', label: 'Los detalles', category: 'salon' },
+  { src: '/assets/images/unnamed_(2).webp', alt: 'Entrada de L Y A Beauty', label: 'Bienvenida', category: 'entrada' },
 ];
+
+const matchesCategory = (itemCategory: string, activeCategory: string) => activeCategory === 'todos' || itemCategory === activeCategory;
+
+const countByCategory = <T extends { category: string }>(items: T[], categoryId: string) => (categoryId === 'todos' ? items.length : items.filter((item) => item.category === categoryId).length);
 
 const googleMapsUrl = 'https://www.google.com/maps/search/?api=1&query=4800+W+Flagler+St+%23108+Coral+Gables+FL+33134';
 
@@ -58,8 +75,15 @@ function TikTokGlyph({ size = 17 }: { size?: number }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [serviceCategory, setServiceCategory] = useState('todos');
+  const [galleryCategory, setGalleryCategory] = useState('todos');
 
   const closeMenu = () => setMenuOpen(false);
+
+  const visibleServices = services.filter((service) => matchesCategory(service.category, serviceCategory));
+  const visibleGallery = gallery
+    .map((image, index) => ({ image, index }))
+    .filter(({ image }) => matchesCategory(image.category, galleryCategory));
 
   return (
     <main className="site-shell">
@@ -166,13 +190,15 @@ function App() {
 
       <section className="services-section" id="servicios">
         <div className="services-heading"><div><div className="section-kicker light">02 / Lo que hacemos</div><h2>Rituales para<br /><em>sentirte bien.</em></h2></div><p>Todo lo que necesitas para tu mejor hair day, en un solo lugar. Cuéntanos qué imaginas y lo hacemos realidad.</p></div>
-        <div className="services-list">{services.map((service) => <a href="tel:+17864144048" className="service-row" key={service.number}><span className="service-number">{service.number}</span><div className="service-name"><h3>{service.name}</h3><p>{service.description}</p></div><span className="service-price">{service.price}</span><ArrowRight className="service-arrow" size={21} /></a>)}</div>
+        <div className="filter-bar" role="group" aria-label="Filtrar servicios por categoría">{serviceCategories.map((category) => <button key={category.id} type="button" className={`filter-chip ${serviceCategory === category.id ? 'is-active' : ''}`} aria-pressed={serviceCategory === category.id} onClick={() => setServiceCategory(category.id)}>{category.label}<span className="filter-count">{countByCategory(services, category.id)}</span></button>)}</div>
+        <div className="services-list">{visibleServices.map((service, index) => <a href="tel:+17864144048" className="service-row" key={`${service.name}-${serviceCategory}`}><span className="service-number">{String(index + 1).padStart(2, '0')}</span><div className="service-name"><h3>{service.name}</h3><p>{service.description}</p></div><span className="service-price">{service.price}</span><ArrowRight className="service-arrow" size={21} /></a>)}</div>
         <div className="services-footer"><span><Check size={16} /> Consulta personalizada incluida</span><span><Check size={16} /> Productos profesionales</span><span><Check size={16} /> Atención en español e inglés</span></div>
       </section>
 
       <section className="gallery-section" id="galeria">
         <div className="gallery-heading"><div className="section-kicker">03 / El espacio</div><h2>Un rincón que<br /><em>se siente como tú.</em></h2><p>Luz bonita, detalles pensados y la calma que necesitas para desconectar.</p></div>
-        <div className="gallery-grid">{gallery.map((image, index) => <figure className={`gallery-card gallery-card-${index + 1}`} key={image.src}><img src={image.src} alt={image.alt} /><figcaption><span>0{index + 1}</span>{image.label}</figcaption></figure>)}</div>
+        <div className="filter-bar" role="group" aria-label="Filtrar el espacio por categoría">{galleryCategories.map((category) => <button key={category.id} type="button" className={`filter-chip ${galleryCategory === category.id ? 'is-active' : ''}`} aria-pressed={galleryCategory === category.id} onClick={() => setGalleryCategory(category.id)}>{category.label}<span className="filter-count">{countByCategory(gallery, category.id)}</span></button>)}</div>
+        <div className={`gallery-grid ${galleryCategory === 'todos' ? '' : 'is-filtered'}`}>{visibleGallery.map(({ image, index }) => <figure className={`gallery-card ${galleryCategory === 'todos' ? `gallery-card-${index + 1}` : ''}`} key={`${image.src}-${galleryCategory}`}><img src={image.src} alt={image.alt} /><figcaption><span>0{index + 1}</span>{image.label}</figcaption></figure>)}</div>
       </section>
 
       <section className="booking-section" id="visitanos">
